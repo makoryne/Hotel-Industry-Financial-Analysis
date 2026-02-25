@@ -45,3 +45,11 @@ To fit the historical data, multiple regression algorithms were evaluated using 
    ```bash
    git clone https://github.com/makoryne/Hotel-Industry-Financial-Analysis.git
    cd Hotel-Industry-Financial-Analysis
+
+2. Install the required dependencies:
+   ```bash
+   pip install pandas numpy matplotlib seaborn scikit-learn
+
+3. Open the Jupyter Notebook:
+```bash
+   jupyter notebook ML_Project.ipynb
