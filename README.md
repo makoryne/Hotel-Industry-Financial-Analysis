@@ -1,42 +1,47 @@
-Certainly! Here's a README that you can use for your GitHub repository. I've kept it concise, as you requested, while covering the main points of the project:
+# 🏨 Azerbaijan Hotel Industry: Financial Analytics & ML Forecasting
 
-# Azerbaijan Hotel Industry Financial Analysis and Revenue Prediction
+![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![Pandas](https://img.shields.io/badge/Pandas-Data_Manipulation-150458.svg)
+![Scikit-Learn](https://img.shields.io/badge/Scikit_Learn-Machine_Learning-F7931E.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-## Project Overview
+## 📌 Project Overview
+This project provides a comprehensive, data-driven analysis of the financial performance of the hospitality sector in Azerbaijan over a 24-year period (2001–2024). It explores revenue streams, operational expenses, and profitability margins. Furthermore, it leverages Machine Learning regression models to extrapolate and forecast total industry revenue through the year 2030.
 
-This project provides a comprehensive analysis of the Azerbaijan hotel industry's financial performance from 2001 to 2024. It delves into revenue streams, expense categories, profitability trends, and leverages machine learning to forecast future total revenue.
+## 📊 Dataset Context
+The data utilizes macroeconomic financial indicators of hotels and similar facilities in Azerbaijan, measured in thousands of AZN. 
+*   **Revenues:** Total Revenue, Room Sales, Food Services, Health Services, Miscellaneous.
+*   **Expenses:** Total Expenses, Fuel & Energy, Food & Beverage, Salaries, Utilities, Rent, Taxes, and Maintenance.
 
-## Data
+## 🔍 Key Features & Workflow
 
-The dataset, `mehmanxana-hotel-v-mehmanxana-tipli-obyektlrin-glir-v-xrclri-dt_bo_012.csv`, contains financial metrics (in thousands of AZN) including:
-- **Revenue:** Total Revenue, Room Sales, Food Services, Health Services, Other Revenue.
-- **Expenses:** Total Expenses, Fuel & Energy, Food & Beverage, Salaries, Water, Rent, Taxes, Maintenance, Other Expenses.
+### 1. Data Engineering & EDA
+*   **Data Cleaning:** Translated local features to English, handled missing values (imputed NaNs), and standardized data types.
+*   **Feature Engineering:** Engineered new financial KPIs including `Profit`, `Profit_Margin`, `Revenue_Growth`, and `Expense_Ratio` to analyze sector health.
+*   **Visualizations:** Generated correlation heatmaps, year-over-year categorical bar charts, and revenue composition pie charts using `matplotlib` and `seaborn`.
 
-## Analysis & Key Findings
+### 2. Machine Learning Evaluation
+To fit the historical data, multiple regression algorithms were evaluated using an 80/20 train-test split:
+*   Linear Regression
+*   Ridge & Lasso Regression
+*   Random Forest Regressor
+*   Gradient Boosting Regressor
 
-1.  **Data Preprocessing:** Cleaned the raw data, including renaming columns to English, handling missing values (replacing '-' with NaN), and converting relevant columns to numeric types.
-2.  **Exploratory Data Analysis (EDA):**
-    *   Calculated descriptive statistics for key financial indicators (Revenue, Expenses, Profit, Profit Margin).
-    *   Analyzed correlations, observing strong positive correlations between Total Revenue and core revenue streams/most expenses.
-    *   Visualized financial trends over time, highlighting overall growth, the significant dip in 2020 (likely due to COVID-19), and a strong recovery post-2020.
-    *   Examined the revenue structure for the latest year (2024) via a pie chart, showing Room Sales as the dominant contributor.
-    *   Illustrated year-over-year trends for individual revenue and expense categories.
-3.  **Machine Learning for Revenue Prediction:**
-    *   Evaluated several regression models (Linear Regression, Ridge, Lasso, Random Forest, Gradient Boosting) to predict `Total_Revenue` based on `Year`.
-    *   **Gradient Boosting Regressor** emerged as the best model for fitting historical data, explaining almost 90% of the variance (R2 score: 0.896).
-    *   For future revenue extrapolation (2025-2030), a **Linear Regression model combined with Polynomial Features (degree 2)** was employed. This approach proved effective in predicting a continuous, increasing trend into the future, overcoming the extrapolation limitations of tree-based models.
+🏆 **Historical Fit Result:** The **Gradient Boosting Regressor** achieved the highest $R^2$ score (~0.896), successfully explaining almost 90% of the historical variance.
 
-## Future Revenue Predictions (2025-2030)
+### 3. Future Forecasting (2025–2030)
+*   **The Extrapolation Problem:** While Gradient Boosting proved best for historical interpolation, tree-based models fundamentally struggle with time-series extrapolation outside of their training range.
+*   **The Solution:** Implemented a **Polynomial Linear Regression (Degree=2)** pipeline to accurately capture the non-linear upward trajectory of the industry and project continuous revenue growth up to 2030.
 
-The project provides a forecast for total revenue, demonstrating a projected growth based on historical trends. This prediction is visualized alongside the historical data.
+## 📈 Key Insights
+1. **Dominance of Room Sales:** Consistently constitutes the vast majority of revenue (e.g., 65.5% in 2024), followed by Food & Catering (24.5%).
+2. **The 2020 Pandemic Dip:** A sharp, significant drop in all metrics is clearly visible in 2020, accurately reflecting the global impact of COVID-19.
+3. **Robust Recovery:** Post-2020 data shows a V-shaped recovery with accelerated growth leading into a historical peak in 2024.
+4. **Stable Margins:** Despite rising operational costs (salaries, food, energy), profit margins have remained relatively consistent, indicating proportional industry scaling.
 
-## Technologies Used
+## 🚀 How to Run Locally
 
-*   Python
-*   Pandas (for data manipulation)
-*   Numpy (for numerical operations)
-*   Matplotlib (for visualizations)
-*   Seaborn (for enhanced visualizations)
-*   Scikit-learn (for machine learning models: LinearRegression, Ridge, Lasso, RandomForestRegressor, GradientBoostingRegressor, PolynomialFeatures)
-
-Feel free to explore the notebook for detailed steps and code.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/makoryne/Hotel-Industry-Financial-Analysis.git
+   cd Hotel-Industry-Financial-Analysis
